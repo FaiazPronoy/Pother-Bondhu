@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { Camera, ShoppingCart, Menu, X } from "lucide-react";
+import { Camera, ShoppingCart, Menu, X, Moon, Sun } from "lucide-react";
 import { AppContext } from "../context/AppContext";
 import { DarkmodeContext } from "../context/DarkmodeContext";
 import { Wordmark, Avatar, Points, LangButton } from "./bits";
@@ -12,8 +12,10 @@ function ThemeButton({ className = "" }) {
   const { t } = useLang();
   return (
     <button type="button" onClick={toggleDarkMode}
-      className={`min-h-11 text-left underline underline-offset-2 hover:text-ink ${className}`}>
-      {isDarkMode ? t("common.toLight") : t("common.toDark")}
+      aria-label={isDarkMode ? t("common.toLight") : t("common.toDark")}
+      title={isDarkMode ? t("common.toLight") : t("common.toDark")}
+      className={`w-11 h-11 grid place-items-center rounded-full text-ink-2 hover:text-ink hover:bg-sunken ${className}`}>
+      {isDarkMode ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   );
 }
@@ -159,6 +161,7 @@ function MemberShell({ children }) {
         </button>
         <Link to="/" className="flex-1"><Wordmark size="text-xl" /></Link>
         <LangButton className="!px-2" />
+        <ThemeButton />
         <CartLink />
       </header>
 
@@ -216,6 +219,7 @@ function VisitorShell({ children, wide }) {
             {publicLinks.map((l) => <NavLink key={l.to} to={l.to} className={linkClass}>{t(l.key)}</NavLink>)}
           </nav>
           <LangButton className="!px-2 sm:!px-3" />
+          <ThemeButton />
           <CartLink />
           <Link to="/login" className="btn btn-clay btn-pill hidden sm:inline-flex">{t("common.signIn")}</Link>
           <button type="button" onClick={() => setOpen((o) => !o)} aria-label={open ? t("common.closeMenu") : t("common.openMenu")} aria-expanded={open}
@@ -264,7 +268,6 @@ function Footer({ compact }) {
             <a href="https://unsplash.com" className="underline underline-offset-2 hover:text-ink" rel="noreferrer" target="_blank">Unsplash</a>
           </p>
           <p>{t("footer.madeBy")}</p>
-          <ThemeButton />
         </div>
       </div>
     </footer>

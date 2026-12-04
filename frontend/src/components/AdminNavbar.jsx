@@ -51,7 +51,7 @@ const AdminNavbar = ({ isSidebarOpen, toggleSidebar, activeTab, setActiveTab }) 
 
   return (
     <aside
-      className={`shrink-0 transition-all duration-300 ${isSidebarOpen ? "w-64 border-r" : "w-16"
+      className={`shrink-0 transition-colors duration-300 ${isSidebarOpen ? "w-64 border-r" : "w-16"
         } ${isDarkMode ? 'bg-black border-r-white/20' : 'bg-gray-100 border-r-transparent'} text-white p-4 relative`}
     >
       <div className="flex items-center justify-between mb-6">
@@ -63,14 +63,25 @@ const AdminNavbar = ({ isSidebarOpen, toggleSidebar, activeTab, setActiveTab }) 
           <div />
         )}
 
+        <div className={`flex items-center gap-1 ${isSidebarOpen ? '' : 'flex-col'}`}>
+        <button
+          type="button"
+          onClick={toggleDarkMode}
+          aria-label={isDarkMode ? t("common.toLight") : t("common.toDark")}
+          title={isDarkMode ? t("common.toLight") : t("common.toDark")}
+          className={`w-10 h-10 grid place-items-center rounded-full transition-colors ${isDarkMode ? 'text-white hover:bg-white/10' : 'text-blue-800 hover:bg-gray-200'}`}
+        >
+          {isDarkMode ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+        </button>
         <button
           onClick={toggleSidebar}
-          className={`text-white bg-transparent border-none p-0 transition-all duration-300 ${!isSidebarOpen ? 'mr-1' : ''
+          className={`text-white bg-transparent border-none p-0 transition-colors duration-300 ${!isSidebarOpen ? 'mr-1' : ''
             }`}
           aria-label={isSidebarOpen ? t("admin.collapse") : t("admin.expand")}
         >
           <Menu className={`text-xl font-boldest ${isDarkMode ? 'text-white' : 'text-blue-800'}`} size={isSidebarOpen ? 24 : 30} />
         </button>
+        </div>
       </div>
       <nav className="space-y-4">
         <Link to="/admindashboard" style={{ textDecoration: 'none' }}>
@@ -101,15 +112,6 @@ const AdminNavbar = ({ isSidebarOpen, toggleSidebar, activeTab, setActiveTab }) 
 
       {isSidebarOpen && <LangButton className={`mt-4 ${isDarkMode ? '!text-gray-300 hover:!text-white hover:!bg-white/10' : ''}`} />}
 
-      <button
-        onClick={toggleDarkMode}
-        className={`fixed bottom-5 left-3.5 cursor-pointer focus:outline-none transition-all duration-300
-          ${isDarkMode ? 'bg-gray-600 rounded-full p-2' : 'bg-blue-800 rounded-full p-2 '}
-        `}
-        style={{ width: '35px', height: '35px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-      >
-        {isDarkMode ? <Sun className="text-xl text-white" /> : <Moon className="text-xl text-white" />}
-      </button>
 
       {isDialogOpen && (
         <div className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50 backdrop-blur-md">

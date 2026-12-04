@@ -108,11 +108,11 @@ const VolunteerPage = () => {
                         <table className="min-w-full">
                             <thead className={headClass}>
                                 <tr>
-                                    <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Name</th>
-                                    <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Area</th>
-                                    <th className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider">Points</th>
-                                    <th className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider">Joined</th>
-                                    <th className="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider">Details</th>
+                                    <th className="px-6 py-3 text-left text-sm font-semibold">Name</th>
+                                    <th className="px-6 py-3 text-left text-sm font-semibold">Area</th>
+                                    <th className="px-6 py-3 text-right text-sm font-semibold">Points</th>
+                                    <th className="px-6 py-3 text-left text-sm font-semibold">Joined</th>
+                                    <th className="px-6 py-3 text-right text-sm font-semibold">Details</th>
                                 </tr>
                             </thead>
                             <tbody>
