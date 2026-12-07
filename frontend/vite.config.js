@@ -7,6 +7,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        entryFileNames: 'assets/app-[hash].js',
         manualChunks: {
           react: ['react', 'react-dom', 'react-router-dom'],
           vendor: ['axios', 'react-toastify', 'lucide-react'],
