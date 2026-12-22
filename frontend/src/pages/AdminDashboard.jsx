@@ -60,7 +60,7 @@ const Panel = ({ title, children }) => {
     const { isDarkMode } = useContext(DarkmodeContext);
     return (
         <section className={`rounded-xl shadow-md border p-6 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
-            {title && <h3 className={`text-sm font-semibold uppercase tracking-wide mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>{title}</h3>}
+            {title && <h3 className={`text-base font-semibold mb-4 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>{title}</h3>}
             {children}
         </section>
     );
@@ -69,11 +69,10 @@ const Panel = ({ title, children }) => {
 const Stat = ({ to, title, value, icon: Icon, iconClass }) => {
     const { isDarkMode } = useContext(DarkmodeContext);
     return (
-        <Link to={to} className={`relative block rounded-xl shadow-md border p-6 overflow-hidden transition hover:shadow-lg hover:-translate-y-0.5 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
-            <span className="absolute left-0 inset-y-0 w-1 bg-blue-600" aria-hidden="true" />
+        <Link to={to} className={`block rounded-xl shadow-md border p-6 transition hover:shadow-lg hover:-translate-y-0.5 ${isDarkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                    <h3 className={`text-xs font-semibold uppercase tracking-wider ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{title}</h3>
+                    <h3 className={`text-sm font-semibold ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{title}</h3>
                     <p className={`mt-1 text-2xl font-bold tabular-nums leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{value}</p>
                 </div>
                 <Icon className={`w-10 h-10 shrink-0 ${iconClass}`} aria-hidden="true" />

@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { backendUrl } from "../config";
 import { useLang } from "./LangContext";
+import { Spinner } from "../components/bits";
 
 export const AppContext = createContext();
 
@@ -160,8 +161,9 @@ export const AppContextProvider = (props) => {
       {authChecked ? (
         props.children
       ) : (
-        <div className="min-h-screen grid place-items-center text-ink-2" role="status">
-          <img src="/paw-heart.svg" alt="" className="w-12 h-12 animate-pulse" />
+        <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-ink-2" role="status">
+          <img src="/paw-heart.svg" alt="" className="w-12 h-12" />
+          <Spinner size={20} />
           <span className="sr-only">{t("common.loading")}</span>
         </div>
       )}
