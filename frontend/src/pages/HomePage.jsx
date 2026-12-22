@@ -57,10 +57,10 @@ function Hero() {
           )}
         </figure>
 
-        {/* the staircase: on a phone the lines step left and right around the centre, on desktop they step in from the left */}
-        <h1 className={`mt-6 font-semibold tracking-[-0.02em] ${size}`}>
+        {/* the staircase: on a phone the lines step left and right around the centre, on desktop they step in from the left. In Bangla the first and third lines share one left edge at every size */}
+        <h1 className={`mt-6 font-semibold tracking-[-0.02em] ${size} ${lang === "bn" ? "w-fit mx-auto lg:mx-0 text-left" : ""}`}>
           {lines.map((line, i) => (
-            <span key={line} className={`block ${i % 2 ? "pl-[1.3em] lg:pl-[1.6em]" : "pr-[1.3em] lg:pr-0"} ${i > 1 ? "font-normal" : "font-bold"}`}>{line}</span>
+            <span key={line} className={`block ${i % 2 ? (lang === "bn" ? "pl-[1.6em]" : "pl-[1.3em] lg:pl-[1.6em]") : (lang === "bn" ? "" : "pr-[1.3em] lg:pr-0")} ${i > 1 ? "font-normal" : "font-bold"}`}>{line}</span>
           ))}
         </h1>
 
