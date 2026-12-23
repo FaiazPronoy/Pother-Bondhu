@@ -9,23 +9,32 @@ const FAILS_ALLOWED = 5;
 const LOCK_MS = 15 * 60 * 1000;
 const failures = new Map();
 
-const isLocked = (email) => {
+// Counts a try before the password is checked, so guesses sent together cannot
+// all get in ahead of the lock. False when the tries are used up.
+const takeTry = (email) => {
+    const now = Date.now();
+    if (failures.size > 10000) {
+        for (const [key, f] of failures) if (now - f.first > LOCK_MS) failures.delete(key);
+    }
     const f = failures.get(email);
-    if (!f) return false;
-    if (Date.now() - f.first > LOCK_MS) { failures.delete(email); return false; }
-    return f.count >= FAILS_ALLOWED;
+    if (!f || now - f.first > LOCK_MS) { failures.set(email, { count: 1, first: now }); return true; }
+    return ++f.count <= FAILS_ALLOWED;
 };
-const noteFailure = (email) => {
-    const f = failures.get(email);
-    if (!f || Date.now() - f.first > LOCK_MS) failures.set(email, { count: 1, first: Date.now() });
-    else f.count++;
+
+// The site and the API share one address, so the cookie never has to travel
+// from another site.
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000
 };
 
 
 export const register = async (req, res) => {
     const {name, email, password} = req.body
 
-    if (!name || !email || !password){
+    if (![name, email, password].every((v) => typeof v === 'string' && v)){
         return res.json({success: false, message: "Missing Details"})
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -48,12 +57,7 @@ export const register = async (req, res) => {
 
         const token = jwt.sign({ id: user._id},process.env.JWT_SECRET,{ expiresIn: "7d" });
         
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', 
-            maxAge: 7 * 24 * 60 * 60 * 1000
-        })
+        res.cookie('token', token, cookieOptions)
 
         //Sending Welcome Email
         const mailOptions = {
@@ -73,7 +77,8 @@ export const register = async (req, res) => {
         return res.json({success:true})
 
     } catch (error) {
-        res.json({success: false, message: error.message})
+        console.error('Register error:', error.message)
+        res.json({success: false, message: 'Something went wrong. Please try again.'})
     }
 }
 
@@ -82,13 +87,14 @@ export const login = async (req, res) => {
 
     const {email, password} = req.body
 
-    if(!email || !password){
+    // text only: an object here would be read as a database query
+    if(typeof email !== 'string' || typeof password !== 'string' || !email || !password){
         return res.json({success:false, message: 'Email and Password are required'})
     }
 
     try {
         const key = String(email).toLowerCase().trim()
-        if (isLocked(key)) {
+        if (!takeTry(key)) {
             return res.status(429).json({success:false, message: "Too many wrong tries. Please wait 15 minutes."})
         }
 
@@ -97,7 +103,6 @@ export const login = async (req, res) => {
         const isMatch = user ? await bcrypt.compare(password, user.password) : false
 
         if(!isMatch){
-            noteFailure(key)
             return res.json({success:false, message: "Wrong email or password"})
         }
         failures.delete(key)
@@ -110,12 +115,7 @@ export const login = async (req, res) => {
           
           
 
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', 
-            maxAge: 7 * 24 * 60 * 60 * 1000
-        })
+        res.cookie('token', token, cookieOptions)
 
         return res.json({
             success: true,
@@ -129,22 +129,19 @@ export const login = async (req, res) => {
           
 
     } catch (error) {
-        return res.json({success:false, message: error.message})
+        console.error('Sign in error:', error.message)
+        return res.json({success:false, message: 'Something went wrong. Please try again.'})
     }
 }
 
 export const logout = async (req, res) => {
     try {
-        res.clearCookie('token', {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict', 
-            maxAge: 7 * 24 * 60 * 60 * 1000
-        })
+        res.clearCookie('token', cookieOptions)
 
         return res.json({success:true, message: 'Logged out'})
     } catch (error) {
-        return res.json({success:false, message: error.message})
+        console.error('Sign out error:', error.message)
+        return res.json({success:false, message: 'Something went wrong. Please try again.'})
     }
 }
 

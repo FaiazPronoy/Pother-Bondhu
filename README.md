@@ -90,7 +90,7 @@ with PetPoints and a small supplies shop.
 | Extras | Axios, react-toastify, lucide-react icons, Leaflet with OpenStreetMap |
 | Backend | Node.js, Express 5, Mongoose |
 | Database | MongoDB (photos are stored in it too) |
-| Login | JWT in a secure cookie, bcrypt, lockout after 5 wrong passwords |
+| Login | JWT in a secure cookie, bcrypt, lockout after 5 wrong passwords, writes from other sites refused |
 | Uploads | Multer, with each photo checked by its real file type |
 | Tests | Vitest with an in-memory MongoDB, Playwright |
 
@@ -156,8 +156,8 @@ Copy `backend/.env.example` to `backend/.env`. The `.env` file is never committe
 
 ## Tests
 
-- `cd backend && npm test` runs **78 tests** against the real server and an in-memory database
-- They cover who can do what, orders, stock and points when many requests come at once, photo uploads, teams and the login lockout
+- `cd backend && npm test` runs **85 tests** against the real server and an in-memory database
+- They cover who can do what, orders, stock and points when many requests come at once, photo uploads, teams, the login lockout and requests from other sites
 - `tools/browser_checks.py` signs in as each role, opens every page, and checks contrast in both themes, both languages and on a phone
 
 ---

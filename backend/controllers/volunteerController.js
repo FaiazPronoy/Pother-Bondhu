@@ -38,8 +38,8 @@ export const getVolunteerProfile = async (req, res) => {
     }
     
     // Get volunteer's rescue images with pagination
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 50);
     const skip = (page - 1) * limit;
     
     const [rescueImages, totalImages] = await Promise.all([
@@ -67,7 +67,7 @@ export const getVolunteerProfile = async (req, res) => {
 // New controller to get top volunteers
 export const getTopVolunteers = async (req, res) => {
   try {
-    const limit = parseInt(req.query.limit) || 5;
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 5, 1), 50);
     
     const topVolunteers = await userModel.find({ role: 'volunteer' })
       .sort({ points: -1 })

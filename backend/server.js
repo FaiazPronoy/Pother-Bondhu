@@ -29,8 +29,21 @@ connectDB();
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173,http://localhost:5175").split(",").map((s) => s.trim());
 
 // ✅ Middlewares
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ limit: "10mb", extended: true }));
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set({ "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "strict-origin-when-cross-origin" });
+  next();
+});
+// The login cookie goes along with every request, so a write has to come from
+// this site. Browsers always send Origin on writes and a page cannot fake it.
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  if (!origin || ["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
+  if (allowedOrigins.includes(origin) || origin.replace(/^https?:\/\//, "") === req.get("host")) return next();
+  res.status(403).json({ success: false, message: "This request came from another site." });
+});
+// JSON only: a plain HTML form cannot send it. Photos go through multer.
+app.use(express.json({ limit: "200kb" }));
 app.use(cookieParser());
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 
