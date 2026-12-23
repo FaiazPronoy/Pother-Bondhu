@@ -58,7 +58,7 @@ function Hero() {
         </figure>
 
         {/* the staircase: on a phone the lines step left and right around the centre, on desktop they step in from the left. In Bangla the first and third lines share one left edge at every size */}
-        <h1 className={`mt-6 font-semibold tracking-[-0.02em] ${size} ${lang === "bn" ? "w-fit mx-auto lg:mx-0 text-left" : ""}`}>
+        <h1 className={`mt-6 font-semibold ${size} ${lang === "bn" ? "w-fit mx-auto lg:mx-0 text-left" : "tracking-[-0.02em]"}`}>
           {lines.map((line, i) => (
             <span key={line} className={`block ${i % 2 ? (lang === "bn" ? "pl-[1.6em]" : "pl-[1.3em] lg:pl-[1.6em]") : (lang === "bn" ? "" : "pr-[1.3em] lg:pr-0")} ${i > 1 ? "font-normal" : "font-bold"}`}>{line}</span>
           ))}
@@ -89,7 +89,7 @@ function Hero() {
 }
 
 function Landing() {
-  const { t } = useLang();
+  const { t, num } = useLang();
   const posts = useRescues(12);
   const needing = posts && posts.filter(open).slice(0, 3);
 
@@ -112,7 +112,7 @@ function Landing() {
             <ol className="mt-6 border-t-2 border-ink">
               {steps.map(({ title, text }, i) => (
                 <li key={title} className="grid grid-cols-[3rem_1fr] gap-x-4 py-5 border-b border-line">
-                  <span className="font-display text-4xl font-bold leading-none text-clay tabular-nums" aria-hidden="true">{i + 1}</span>
+                  <span className="font-display text-4xl font-bold leading-none text-clay tabular-nums" aria-hidden="true">{num(i + 1)}</span>
                   <div>
                     <h3 className="text-xl sm:text-2xl font-semibold">{t(title)}</h3>
                     <p className="mt-1 text-ink-2">{t(text)}</p>

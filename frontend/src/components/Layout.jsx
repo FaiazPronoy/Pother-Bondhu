@@ -247,7 +247,7 @@ function VisitorShell({ children, wide }) {
 }
 
 function Footer({ compact }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <footer className={`border-t border-line ${compact ? "" : "bg-card"}`}>
       <div className={`max-w-6xl mx-auto px-4 sm:px-6 ${compact ? "py-6" : "py-10"} flex flex-col gap-6 md:flex-row md:items-start md:justify-between`}>
@@ -264,7 +264,7 @@ function Footer({ compact }) {
         </nav>
         <div className="text-sm text-ink-2 space-y-1 md:max-w-xs [&_p]:!text-left">
           <p>
-            © {new Date().getFullYear()} {t("common.brand")}. {t("footer.photos")}{" "}
+            © {new Date().toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { year: "numeric" })} {t("common.brand")}. {t("footer.photos")}{" "}
             <a href="https://unsplash.com" className="underline underline-offset-2 hover:text-ink" rel="noreferrer" target="_blank">Unsplash</a>
           </p>
           <p>{t("footer.madeBy")}</p>

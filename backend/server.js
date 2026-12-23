@@ -72,5 +72,5 @@ if (fs.existsSync(path.join(dist, "index.html"))) {
   app.get("/", (req, res) => res.send("API Working"));
 }
 
-// ✅ Start server
-app.listen(port, () => console.log(`🚀 Server started on PORT: ${port}`));
+// Start server
+app.listen(port, () => console.log(`Server started on PORT: ${port}`));
