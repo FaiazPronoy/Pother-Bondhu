@@ -59,6 +59,7 @@ const en = {
   footer: {
     blurb: 'An animal rescue network for Dhaka. Post a street animal that needs help, and volunteers nearby go to it.',
     photos: 'Photos from',
+    sample: 'A student project. The first posts, people and shop items are sample data.',
     madeBy: 'Made by Faiaz Abrar Zaman Pronoy and Sinthia Khandoker. All rights reserved.',
   },
   landing: {
